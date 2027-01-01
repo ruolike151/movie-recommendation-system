@@ -1,7 +1,7 @@
 # 数据集与训练产物：按项目约定不入库
 data/
-models/
 ml-100k/
+ml-100k-clean/
 ml-100k.zip
 *.pkl
 *.joblib
@@ -12,6 +12,10 @@ ml-100k.zip
 *.onnx
 *.npy
 *.npz
+
+# 算法模型的源码目录是 algorithm/models/，不能整体忽略；这里只忽略训练产物
+algorithm/models/recommender_bundle.npz
+algorithm/models/training_metadata.json
 
 # 算法服务运行时数据（在线用户资料库）
 algorithm/runtime/

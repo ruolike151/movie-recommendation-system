@@ -5,7 +5,7 @@
 ## 项目文档
 
 - [项目总体思路与分工](个性化推荐系统-项目总体思路与分工.md)
-- [接口文档 v1.0](接口文档-v1.0.md)
+- [接口文档 v1.1](接口文档-v1.1.md)
 
 ## 远程仓库
 
@@ -30,14 +30,15 @@
 | `algorithm/` | 数据处理、模型训练与算法服务（成员 B） |
 | `frontend/` | 前端页面与看板（成员 C） |
 
-> 后端启动方式见 [backend/README.md](backend/README.md)；前端、算法服务的启动说明随开发补充。
+> 后端启动见 [backend/README.md](backend/README.md)；算法服务见 [algorithm/README.md](algorithm/README.md)；前端见 [frontend/README.md](frontend/README.md)。
 
 ## 当前进度
 
-- **后端（成员 A）**：第一版已实现——注册登录、电影列表/详情、评分、收藏、推荐（对接 B 的算法服务 + 热门兜底）、数据看板、健康检查。
-- SQLite 数据库初始化、MovieLens 100K 导入脚本、模型指标导入脚本、自动化测试均已完成。
-- 启动、环境变量、导入数据与测试命令见 [backend/README.md](backend/README.md)。
-- **前端（成员 C 报告）**：Vue 3 + Vite 第一版已完成（注册登录、电影浏览、搜索筛选、评分收藏、个性化推荐、推荐理由、数据看板），示例数据下功能测试已通过；项目总结报告初稿、演示脚本和约 5 分钟演示视频已完成。目前等待协作者权限以及后端、算法服务联调验证。
+- **后端（成员 A）**：已完成注册登录、电影列表/详情、评分、收藏、推荐（对接 B 算法服务 + 热门兜底）、看板、健康检查；已接入 B 的内部资料同步（注册 profile、评分 rating、推荐前 profile 对账）。后端 70 项测试通过。
+- SQLite 数据库初始化、MovieLens 100K 导入脚本、模型指标导入脚本均已完成；已用 B 的清洗数据导入 1682 部电影、943 个数据集用户、100000 条评分和 ItemCF/SVD 真实指标。
+- **算法（成员 B）**：数据清洗、MostPopular/ItemCF/SVD、留一法评估与对比表、FastAPI 推荐服务（含冷启动、推荐理由、内部同步）均已完成；B 的 18 项测试通过。NCF 本次未实现。
+- **前端（成员 C）**：Vue 3 + Vite 前端第一版已合并到 `main`（PR #2），示例数据下功能测试通过；项目总结报告初稿、演示脚本和约 5 分钟演示视频已完成。
+- A、B 已用真实清洗数据和真实模型完成联调：新用户偏好冷启动、评分同步、评分后推荐变化、收藏、看板指标和 B 停止后的热门兜底均通过。当前联调记录见 [backend/README.md](backend/README.md)；A 的新同步代码在 `feature/backend`，尚需 PR 合入 `main`。
 
 ## Git 分支约定
 
@@ -57,4 +58,6 @@
 
 - 后端：FastAPI + SQLite（成员 A，已确定）
 - 前端：Vue 3 + Vite（成员 C，已确定）
-- 算法框架、模型服务：待成员 B 确定
+- 算法：Python + NumPy/SciPy（ItemCF、SVD；MostPopular 基线）
+- 模型服务：FastAPI + Uvicorn，监听 `127.0.0.1:8000`（成员 B，已确定）
+- NCF：本次未实现（选做项）

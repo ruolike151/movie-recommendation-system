@@ -6,6 +6,7 @@ from typing import Any
 import httpx
 
 from app.config import Settings
+from app.services import algo_sync
 
 FALLBACK_ALGO = "MostPopular"
 FALLBACK_REASON = "当前热门，供你参考"
@@ -129,6 +130,12 @@ def get_recommendations(
     user_id: int,
     size: int,
 ) -> dict[str, Any]:
+    if not algo_sync.sync_profile_from_db(db, settings, user_id):
+        return {
+            "algo": FALLBACK_ALGO,
+            "items": most_popular(db, user_id, size),
+        }
+
     payload = call_algo_service(settings, user_id, size)
     if payload is not None:
         normalized = _normalize_algo_result(payload, db, user_id, size)

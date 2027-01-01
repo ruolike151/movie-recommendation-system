@@ -1,6 +1,6 @@
 # 后端服务（FastAPI + SQLite）
 
-成员 A 负责。接口契约以仓库根目录的 [接口文档 v1.0](../接口文档-v1.0.md) 为准。
+成员 A 负责。接口契约以仓库根目录的 [接口文档 v1.1](../接口文档-v1.1.md) 为准。
 
 ## 环境与依赖
 
@@ -89,7 +89,7 @@ JSON 文件格式与接口返回结构一致：
 .venv\Scripts\python.exe -m pytest tests -q
 ```
 
-测试覆盖：认证与错误格式、电影列表/详情、评分、收藏、推荐成功/兜底/非法响应、看板统计、MovieLens 导入、模型指标导入。
+测试覆盖：认证与错误格式、电影列表/详情、评分、收藏、推荐成功/兜底/非法响应、看板统计、MovieLens 导入、模型指标导入、A/B 资料同步、SQLite 内存临时存储。当前结果：**70 passed**。
 
 ## 第一版已实现接口
 
@@ -120,7 +120,13 @@ JSON 文件格式与接口返回结构一致：
 
 ## 推荐接口与 B 的对接状态
 
-- 已按接口文档实现：登录用户请求推荐时，调用 B 在 `http://localhost:8000` 的 `GET /recommend?userId=<用户ID>&size=<条数>`。
+- 已接入 B 的内部同步接口（详见 `algorithm/README.md`）：
+  - 注册成功 → `PUT http://localhost:8000/internal/users/{userId}/profile`，发送偏好类型与空评分列表；
+  - 评分成功 → `PUT http://localhost:8000/internal/users/{userId}/ratings/{itemId}`，发送最新评分；
+  - 每次请求推荐前 → 先用 A 数据库中的最新资料全量调用一次 profile 同步，再请求推荐，保证 B 使用最新评分与偏好。
+- 同步超时使用 `ALGO_TIMEOUT_SECONDS`（默认 2 秒）。注册/评分时的同步失败不会影响本地写入并返回成功；推荐前的 profile 同步失败时直接走热门兜底，不调用 `/recommend`。
+- 推荐请求调用 B 在 `http://localhost:8000` 的 `GET /recommend?userId=<用户ID>&size=<条数>`。
 - 校验 B 返回的 `algo`、`items` 和四个字段；过滤已评分电影、不存在于本地数据库的电影、重复项，并用本地电影标题覆盖 B 返回的标题。
 - B 不可用、超时、返回非法结构或过滤后为空时，使用热门推荐兜底：`algo=MostPopular`，理由为“当前热门，供你参考”，返回 0～1 的排序分。
-- **下一步联调**：A、B 需要落实“B 如何拿到在线用户的最新评分与偏好”（接口文档 5.2 的内部同步）；在此之前，B 可能只能返回按用户 ID 的默认结果。
+- 算法服务启动、内部同步接口字段与模型产物说明见 [algorithm/README.md](../algorithm/README.md)。
+- 本机已使用 B 的清洗数据（`ml-100k-clean`，本地不入库）训练并启动 B 服务，真实联调通过：注册同步 profile、评分同步单条 rating、`Preference → SVD` 推荐变化、排除已评分、收藏、看板与 `MostPopular` 兜底。
