@@ -1,0 +1,45 @@
+# 数据集与训练产物：按项目约定不入库
+data/
+models/
+ml-100k/
+ml-100k.zip
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.h5
+*.ckpt
+*.onnx
+*.npy
+*.npz
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Node / 前端
+node_modules/
+dist/
+.vite/
+coverage/
+*.local
+
+# Java / Maven / Gradle
+target/
+build/
+*.class
+.gradle/
+
+# IDE / 操作系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
