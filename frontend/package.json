@@ -1,0 +1,24 @@
+{
+  "name": "frontend",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node test.mjs && node client.test.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "demo": "vite --mode demo",
+    "offline": "node offline.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "vite": "^7.3.8",
+    "vue": "^3.5.49"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3"
+  }
+}
