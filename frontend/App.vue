@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, computed, onMounted } from "vue";
 import { genres, demo, key, request } from "./api";
 import Art from "./Art.vue";
 const nav = {
@@ -162,6 +162,13 @@ async function submit(action) {
     busy.value = false;
   }
 }
+const metricMax = computed(() => {
+  const values = (data.value?.metrics || []).flatMap((m) => [
+    m.precisionAt10,
+    m.recallAt10,
+  ]);
+  return Math.ceil(Math.max(0.1, ...values) * 10) / 10;
+});
 const width = (n, list) =>
   (100 * n) / Math.max(1, ...list.map((x) => x.count)) + "%";
 </script>
@@ -286,8 +293,9 @@ const width = (n, list) =>
           </div>
           <p role="status">{{ note }}</p>
           <button :disabled="busy" @click="submit('fav')">
-            {{ data.isFavorited ? "♥ 已收藏 · 取消" : "♡ 收藏电影" }}</button
-          >　<a class="btn" href="#rec">查看推荐 →</a>
+            {{
+              data.isFavorited ? "♥ 已收藏 · 取消" : "♡ 收藏电影"
+            }}</button>　<a class="btn" href="#rec">查看推荐 →</a>
         </div>
       </section>
       <section v-else-if="route === 'rec'">
@@ -305,8 +313,7 @@ const width = (n, list) =>
             :href="'#film/' + f.itemId"
             ><b>{{ String(i + 1).padStart(2, "0") }}</b>
             <div>
-              <strong>{{ f.title }}</strong
-              ><small>{{ f.reason }}</small>
+              <strong>{{ f.title }}</strong><small>{{ f.reason }}</small>
             </div>
             <em>匹配度 {{ Math.round(f.score * 100) }}%</em></a
           >
@@ -331,10 +338,12 @@ const width = (n, list) =>
               }}
             </p>
             <p v-if="!list?.length">暂无数据</p>
-            <div class="chart" v-for="x in list">
-              {{ i ? x.genre : x.rating + " ★" }}
-              <div><i :style="{ width: width(x.count, list) }" /></div>
-              {{ x.count }}
+            <div :class="{ genres: i }">
+              <div class="chart" v-for="x in list">
+                {{ i ? x.genre : x.rating + " ★" }}
+                <div><i :style="{ width: width(x.count, list) }" /></div>
+                {{ x.count }}
+              </div>
             </div>
           </article>
         </div>
@@ -346,9 +355,11 @@ const width = (n, list) =>
           </p>
           <p v-if="!data.metrics">模型指标加载失败，请刷新数据重试。</p>
           <p v-else-if="!data.metrics.length">
-            暂无实测指标 · 等待 ItemCF、SVD 评估结果，NCF 为可选模型。
+            暂无实测指标 · 等待 ItemCF、SVD 评估结果。
           </p>
-          <template v-for="m in data.metrics"
+          <small v-if="data.metrics?.length"
+            >统一刻度 0 – {{ metricMax }} · 数值来自离线评估</small
+          ><template v-for="m in data.metrics"
             ><strong>{{ m.algo }}</strong>
             <div
               class="chart"
@@ -358,7 +369,7 @@ const width = (n, list) =>
               <div>
                 <i
                   :style="{
-                    width: n * 100 + '%',
+                    width: (n / metricMax) * 100 + '%',
                     background: j ? '#dc744b' : '',
                   }"
                 />
