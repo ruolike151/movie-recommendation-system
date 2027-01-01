@@ -60,3 +60,10 @@ Thumbs.db
 
 # 日志
 *.log
+
+# 演示视频（单独交付，不入库）
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
