@@ -13,6 +13,11 @@ ml-100k.zip
 *.npy
 *.npz
 
+# 算法服务运行时数据（在线用户资料库）
+algorithm/runtime/
+*.sqlite3
+*.sqlite3-*
+
 # Python
 __pycache__/
 *.py[cod]

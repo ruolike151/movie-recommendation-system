@@ -1,0 +1,4 @@
+﻿algo,precisionAt10,recallAt10,hits,evaluatedUsers,catalogCoverageAt10
+MostPopular,0.004984,0.049841,47,943,0.054102
+ItemCF,0.007529,0.075292,71,943,0.18371
+SVD,0.008696,0.086957,82,943,0.391795

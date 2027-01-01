@@ -1,0 +1,52 @@
+{
+  "dataset": {
+    "name": "MovieLens 100K",
+    "nUsers": 943,
+    "nItems": 1682,
+    "nRatings": 100000,
+    "globalMean": 3.52986,
+    "cleaning": {
+      "raw": 100000,
+      "cleaned": 100000,
+      "invalid": 0,
+      "duplicates": 0
+    }
+  },
+  "evaluation": {
+    "protocol": "per-user leave-one-out：每位用户按 timestamp 留出最后 1 条评分作为测试集",
+    "trainRatings": 99057,
+    "testRatings": 943,
+    "evaluatedUsers": 943
+  },
+  "hyperparameters": {
+    "svdFactors": 100,
+    "seed": 20270101
+  },
+  "results": [
+    {
+      "algo": "MostPopular",
+      "precisionAt10": 0.004984,
+      "recallAt10": 0.049841,
+      "hits": 47,
+      "evaluatedUsers": 943,
+      "catalogCoverageAt10": 0.054102
+    },
+    {
+      "algo": "ItemCF",
+      "precisionAt10": 0.007529,
+      "recallAt10": 0.075292,
+      "hits": 71,
+      "evaluatedUsers": 943,
+      "catalogCoverageAt10": 0.18371
+    },
+    {
+      "algo": "SVD",
+      "precisionAt10": 0.008696,
+      "recallAt10": 0.086957,
+      "hits": 82,
+      "evaluatedUsers": 943,
+      "catalogCoverageAt10": 0.391795
+    }
+  ],
+  "generatedAt": "2027-01-01T06:07:51+00:00"
+}

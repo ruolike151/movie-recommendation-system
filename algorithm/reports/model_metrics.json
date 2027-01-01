@@ -1,0 +1,15 @@
+{
+  "metrics": [
+    {
+      "algo": "ItemCF",
+      "precisionAt10": 0.007529,
+      "recallAt10": 0.075292
+    },
+    {
+      "algo": "SVD",
+      "precisionAt10": 0.008696,
+      "recallAt10": 0.086957
+    }
+  ],
+  "generatedAt": "2027-01-01T06:07:51+00:00"
+}
