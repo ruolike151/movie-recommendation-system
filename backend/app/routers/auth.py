@@ -13,6 +13,7 @@ from app.errors import AppError
 from app.schemas import LoginRequest, LoginResponse, RegisterRequest, UserOut
 from app.security import create_access_token, hash_password, verify_password
 from app.serializers import user_public
+from app.services import algo_sync
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
@@ -51,6 +52,7 @@ def _validate_genres(raw_genres: list[str] | None) -> list[str]:
 def register(
     payload: RegisterRequest,
     db: sqlite3.Connection = Depends(get_db),
+    settings: Settings = Depends(get_settings),
 ) -> dict:
     username = _normalize_username(payload.username)
     _validate_username(username)
@@ -78,6 +80,7 @@ def register(
         "SELECT user_id, username, preferred_genres FROM users WHERE user_id = ?",
         (cursor.lastrowid,),
     ).fetchone()
+    algo_sync.sync_profile_from_db(db, settings, cursor.lastrowid)
     return user_public(row)
 
 

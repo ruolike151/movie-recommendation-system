@@ -4,9 +4,11 @@ import sqlite3
 
 from fastapi import APIRouter, Depends
 
-from app.deps import get_current_user, get_db
+from app.config import Settings
+from app.deps import get_current_user, get_db, get_settings
 from app.errors import AppError
 from app.schemas import RatingOut, RatingRequest
+from app.services import algo_sync
 
 router = APIRouter(prefix="/api", tags=["ratings"])
 
@@ -17,6 +19,7 @@ def submit_rating(
     payload: RatingRequest,
     db: sqlite3.Connection = Depends(get_db),
     user: dict = Depends(get_current_user),
+    settings: Settings = Depends(get_settings),
 ) -> dict:
     if not 1 <= payload.rating <= 5:
         raise AppError(400, "INVALID_RATING", "评分必须是 1–5 的整数")
@@ -35,4 +38,5 @@ def submit_rating(
         (user["userId"], item_id, payload.rating),
     )
     db.commit()
+    algo_sync.sync_rating(settings, user["userId"], item_id, payload.rating)
     return {"itemId": item_id, "rating": payload.rating}

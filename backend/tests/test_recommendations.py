@@ -15,6 +15,10 @@ class FakeResponse:
         return self._payload
 
 
+class OkResponse:
+    status_code = 200
+
+
 def test_recommendations_requires_login(client, sample_movies):
     response = client.get("/api/recommendations")
 
@@ -85,6 +89,9 @@ def test_recommendations_uses_algo_service_and_sanitizes_items(
         calls.update(kwargs)
         return FakeResponse(payload)
 
+    monkeypatch.setattr(
+        "app.services.algo_sync.httpx.put", lambda url, **kwargs: OkResponse()
+    )
     monkeypatch.setattr("app.services.recommender.httpx.get", fake_get)
 
     response = client.get(
@@ -134,6 +141,9 @@ def test_recommendations_falls_back_to_most_popular_when_service_fails(
     def fake_get(url, **kwargs):
         raise httpx.ConnectError("algo service is down")
 
+    monkeypatch.setattr(
+        "app.services.algo_sync.httpx.put", lambda url, **kwargs: OkResponse()
+    )
     monkeypatch.setattr("app.services.recommender.httpx.get", fake_get)
 
     response = client.get("/api/recommendations", headers=auth(alice_token))
@@ -175,6 +185,9 @@ def test_recommendations_falls_back_when_algo_payload_is_invalid(
             }
         )
 
+    monkeypatch.setattr(
+        "app.services.algo_sync.httpx.put", lambda url, **kwargs: OkResponse()
+    )
     monkeypatch.setattr("app.services.recommender.httpx.get", fake_get)
 
     response = client.get("/api/recommendations", headers=auth(token))

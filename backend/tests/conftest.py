@@ -35,6 +35,16 @@ def client(app):
         yield test_client
 
 
+@pytest.fixture(autouse=True)
+def _fast_fail_algo_sync(monkeypatch):
+    """默认模拟算法服务不可用，避免每个测试都等待真实 HTTP 超时。"""
+
+    def fail(url, **kwargs):
+        raise RuntimeError("algo sync is disabled in tests")
+
+    monkeypatch.setattr("app.services.algo_sync.httpx.put", fail)
+
+
 @pytest.fixture()
 def sample_movies(app):
     movies = [
