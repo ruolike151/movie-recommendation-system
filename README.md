@@ -5,14 +5,13 @@
 ## 项目文档
 
 - [项目总体思路与分工](个性化推荐系统-项目总体思路与分工.md)
-- [成员 A 工作清单](成员A-工作清单.md)
 
 ## 远程仓库
 
 - 仓库网页：<https://github.com/ruolike151/movie-recommendation-system>
 - HTTPS 克隆地址：`https://github.com/ruolike151/movie-recommendation-system.git`
 - 当前可见性：Public；默认分支：`main`
-- 协作者：B、C 的 GitHub 账号待补充，由 A 在 Settings → Collaborators 中邀请；完整交接步骤见[成员 A 工作清单](成员A-工作清单.md)第 13 节。
+- 协作者：B、C 的 GitHub 账号待补充，由 A 在 Settings → Collaborators 中邀请。
 
 ## 角色分工
 
