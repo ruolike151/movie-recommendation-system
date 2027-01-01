@@ -360,3 +360,28 @@ em {
     font-size: 13px;
   }
 }
+.genres {
+  max-height: 194px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+.detail > div,
+.recs a > div,
+.recs article {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.art span {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (max-width: 660px) {
+  .row button {
+    flex-shrink: 0;
+  }
+  .row h2 small {
+    display: block;
+  }
+}
